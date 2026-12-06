@@ -38,17 +38,10 @@ dotnet build -c Release
 需要 .NET SDK。
 
 ```bash
-# 主程序
 cd LiuDehuaThaw
 dotnet build -c Release
 # 产物：bin/Release/net48/LiuDehuaThaw.exe
-
-# 测试面板（可选，用来模拟任意日期跨年）
-cd ../ThawTest
-dotnet build -c Release
 ```
-
-两个 exe 需要放在同一目录，测试面板才能找到主程序。
 
 ## 使用
 
@@ -115,8 +108,6 @@ cd LiuDehuaThaw
 dotnet build -c Release
 # output: bin/Release/net48/LiuDehuaThaw.exe
 ```
-
-There is also a `ThawTest` project — a small launcher that starts the main app with a simulated date, useful for testing the New Year rollover without waiting until February. Place both executables in the same folder.
 
 ## Usage
 

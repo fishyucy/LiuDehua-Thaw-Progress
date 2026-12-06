@@ -8,9 +8,12 @@ obj/
 *.user
 *.suo
 
-# 图标（可选，可由 tools/make_icon.py 生成）
+# 图标（可选，本地自备）
 LiuDehuaThaw/app.ico
-ThawTest/app.ico
+
+# 本地开发辅助，不入库
+ThawTest/
+tools/
 
 # 受版权保护的素材，不随仓库分发
 LiuDehuaThaw/Assets/bg.jpg
