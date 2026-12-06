@@ -24,7 +24,7 @@
 | `LiuDehuaThaw/Assets/ice.png` | 带透明通道的冰块覆盖层 |
 | `LiuDehuaThaw/Assets/bgm.mp3` | 背景音乐 |
 
-缺省时程序照样能编译运行：照片区显示「缺少背景图」提示，冰层退回内置的程序化渐变，音乐按钮自动隐藏。想完整体验，请自行准备素材放进 `LiuDehuaThaw/Assets/`，然后执行：
+缺省时程序照样能编译运行：照片区显示「缺少背景图」提示，冰层退回内置的程序化渐变，音乐按钮自动隐藏。想完整体验，把仓库根目录 `samples/` 下的 `bg.jpg` 与 `ice.png` 下载下来放进 `LiuDehuaThaw/Assets/`（音乐请自备），然后执行：
 
 ```bash
 dotnet clean -c Release
@@ -67,7 +67,9 @@ dotnet build -c Release
 
 ## 许可证
 
-MIT。素材版权归各自权利人所有，不在本许可证覆盖范围内。
+GPL-3.0。程序以 GNU General Public License v3.0 发布，衍生作品需以同样协议分发。
+
+`LiuDehuaThaw/Assets/` 下的三个素材文件（人像、冰块、音乐）属于第三方版权内容，不在本协议覆盖范围内。
 
 ---
 
@@ -97,7 +99,7 @@ This repository deliberately **excludes** three files because they are third-par
 | `LiuDehuaThaw/Assets/ice.png` | Ice overlay with alpha channel |
 | `LiuDehuaThaw/Assets/bgm.mp3` | Background music |
 
-Without them the app still builds and runs: the photo area shows a "missing background" placeholder, the ice falls back to a procedural gradient, and the music button hides itself. To get the full experience, supply your own files in `LiuDehuaThaw/Assets/` and run `dotnet clean -c Release` before rebuilding.
+Without them the app still builds and runs: the photo area shows a "missing background" placeholder, the ice falls back to a procedural gradient, and the music button hides itself. For the full experience, grab `bg.jpg` and `ice.png` from the `samples/` folder at the repo root, drop them into `LiuDehuaThaw/Assets/` (bring your own music), then run `dotnet clean -c Release` before rebuilding.
 
 > Assets are conditionally embedded at build time via `Condition="Exists(...)"`. After changing them you must clean once — incremental builds won't re-evaluate the resource list.
 
@@ -125,4 +127,6 @@ Endpoint dates come from `ChineseLunisolarCalendar.ToDateTime(lunarYear, 1, 1, 0
 
 ## License
 
-MIT. Third-party asset rights remain with their respective owners and are not covered by this license.
+GPL-3.0. Released under the GNU General Public License v3.0; derivative works must be distributed under the same terms.
+
+The three asset files under `LiuDehuaThaw/Assets/` are third-party copyrighted material and are not covered by this license.
