@@ -12,6 +12,9 @@
     <Product>刘德华解冻进度</Product>
     <DebugType>none</DebugType>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <!-- .NET SDK 的 Git 任务不认识 SHA-256 仓库（objectformat 扩展），关掉以免编译失败 -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
   <!-- 图标为可选资源，仓库不包含 app.ico -->
