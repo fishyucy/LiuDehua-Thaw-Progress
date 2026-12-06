@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>LiuDehuaThaw</AssemblyName>
+    <RootNamespace>LiuDehuaThaw</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <Product>刘德华解冻进度</Product>
+    <DebugType>none</DebugType>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <!-- 图标为可选资源，仓库不包含 app.ico -->
+  <PropertyGroup Condition="Exists('app.ico')">
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 素材缺失时仍可编译，代码会退回内置占位 -->
+    <None Remove="Assets\bg.jpg" />
+    <Resource Include="Assets\bg.jpg" Condition="Exists('Assets\bg.jpg')" />
+    <None Remove="Assets\ice.png" />
+    <Resource Include="Assets\ice.png" Condition="Exists('Assets\ice.png')" />
+    <None Remove="Assets\bgm.mp3" />
+    <Resource Include="Assets\bgm.mp3" Condition="Exists('Assets\bgm.mp3')" />
+  </ItemGroup>
+
+</Project>

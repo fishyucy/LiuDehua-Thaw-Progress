@@ -1,0 +1,37 @@
+# 编译输出
+bin/
+obj/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# 图标（可选，可由 tools/make_icon.py 生成）
+LiuDehuaThaw/app.ico
+ThawTest/app.ico
+
+# 受版权保护的素材，不随仓库分发
+LiuDehuaThaw/Assets/bg.jpg
+LiuDehuaThaw/Assets/ice.png
+LiuDehuaThaw/Assets/bgm.mp3
+
+# 成品与调试产物
+dist/*.exe
+dist/*.txt
+
+# 含人像的效果图，不入库
+preview/
+
+# 内部工作记录
+.workbuddy/
+
+# 云同步客户端的临时标记
+*.baiduyun.uploading.cfg
+*.baidupcs*
+
+# 系统
+Thumbs.db
+.DS_Store
+desktop.ini

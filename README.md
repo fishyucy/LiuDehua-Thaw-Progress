@@ -1,0 +1,137 @@
+# 刘德华解冻进度计算器
+
+每年临近春节，超市和商场就开始循环播放《恭喜发财》，网友管这叫「刘德华解冻」。这个小工具把那句玩笑做成了一个桌面小组件：从上一个春节到下一个春节线性计算「解冻」了多少，而画面上还盖着的那块半透明冰，就是还没化完的部分。
+
+区间的起点和终点都是农历正月初一，从 `ChineseLunisolarCalendar` 实时求出来，所以哪一年打开都准，不存在「用到某一年就失效」的问题。
+
+## 特性
+
+- **看得见的解冻** — 冰层高度等于未解冻比例，进度 74% 时只剩 26% 的冰盖在腿上
+- **温度映射** — 0% 是 -18℃，100% 是 0℃（冰水混合物）。到 0℃ 冰就化尽了，正好过年
+- **手动跨年** — 春节到点会弹出「点击开启新的一年」，点下去才播彩蛋、进入新周期，冰层从零重新冻上
+- **农历通用** — 支持 1901–2100，跨公历年不会中断，只有真正过了春节才归零
+- **可选精度** — 进度可显示 0–4 位小数
+- **零运行时依赖** — 目标框架 net48，Windows 10/11 自带，编译产物双击即开，不装任何东西
+- **可选背景音乐** — 循环播放，右上角一键静音
+
+## 素材说明（重要）
+
+仓库**不包含**以下三个文件，它们受第三方版权保护，不适合公开分发：
+
+| 文件 | 用途 |
+|---|---|
+| `LiuDehuaThaw/Assets/bg.jpg` | 背景人像照片 |
+| `LiuDehuaThaw/Assets/ice.png` | 带透明通道的冰块覆盖层 |
+| `LiuDehuaThaw/Assets/bgm.mp3` | 背景音乐 |
+
+缺省时程序照样能编译运行：照片区显示「缺少背景图」提示，冰层退回内置的程序化渐变，音乐按钮自动隐藏。想完整体验，请自行准备素材放进 `LiuDehuaThaw/Assets/`，然后执行：
+
+```bash
+dotnet clean -c Release
+dotnet build -c Release
+```
+
+> 素材是编译期用 `Condition="Exists(...)"` 判断是否内嵌的，改完素材必须 clean 一次，增量编译不会重新评估资源列表。
+
+## 编译
+
+需要 .NET SDK。
+
+```bash
+# 主程序
+cd LiuDehuaThaw
+dotnet build -c Release
+# 产物：bin/Release/net48/LiuDehuaThaw.exe
+
+# 测试面板（可选，用来模拟任意日期跨年）
+cd ../ThawTest
+dotnet build -c Release
+```
+
+两个 exe 需要放在同一目录，测试面板才能找到主程序。
+
+## 使用
+
+| 操作 | 效果 |
+|---|---|
+| 拖动空白处 | 移动窗口 |
+| ⚙ | 选择进度小数位（0–4） |
+| ♪ | 静音 / 恢复 |
+| ✕ | 关闭 |
+| 双击温度 | 预览一次 100% 解冻动画 |
+
+进度到 99.5% 以上时，彩蛋会自动播放一次。
+
+## 计算方式
+
+```
+进度 = (现在 - 上一个春节) / (下一个春节 - 上一个春节)
+温度 = -18 × (1 - 进度)
+冰层高度 = (1 - 进度) × 画面高度
+```
+
+周期端点通过 `ChineseLunisolarCalendar.ToDateTime(农历年, 1, 1, 0, 0, 0, 0)` 取得，然后取「小于等于今天的最后一个春节」和「大于今天的第一个春节」。这样即使处在 1 月份（公历已跨年、农历还没到），进度也不会算成负数或超过 100%。
+
+## 许可证
+
+MIT。素材版权归各自权利人所有，不在本许可证覆盖范围内。
+
+---
+
+# Luo Dehua Thaw Progress
+
+Every year as Spring Festival approaches, supermarkets across China start looping Andy Lau's *Gong Xi Fa Cai*, and the internet jokes that "Liu Dehua is thawing". This is that joke as a desktop widget: a linear progress bar between two Spring Festivals, with a translucent ice sheet over a portrait — whatever ice you still see is what hasn't melted yet.
+
+Both endpoints of the interval are the first day of the first lunar month, resolved live through `ChineseLunisolarCalendar`, so it works in any year and never expires.
+
+## Features
+
+- **A visible thaw** — ice height equals the un-melted ratio; at 74% only about a quarter of the ice is left, covering the lower body
+- **Temperature mapping** — 0% is -18°C, 100% is 0°C (an ice-water mixture). At 0°C the ice is gone and it's New Year
+- **Manual rollover** — when Spring Festival arrives, a button asks whether to start the new year; only after you confirm does it play the celebration and refreeze the ice from scratch
+- **Year-agnostic lunar calendar** — covers 1901–2100; crossing the Gregorian new year doesn't reset it, only passing Spring Festival does
+- **Configurable precision** — 0 to 4 decimal places
+- **No runtime dependency** — targets net48, which ships with Windows 10/11; the built exe just runs
+- **Optional background music** with a mute toggle
+
+## Assets
+
+This repository deliberately **excludes** three files because they are third-party copyrighted material:
+
+| File | Purpose |
+|---|---|
+| `LiuDehuaThaw/Assets/bg.jpg` | Background portrait |
+| `LiuDehuaThaw/Assets/ice.png` | Ice overlay with alpha channel |
+| `LiuDehuaThaw/Assets/bgm.mp3` | Background music |
+
+Without them the app still builds and runs: the photo area shows a "missing background" placeholder, the ice falls back to a procedural gradient, and the music button hides itself. To get the full experience, supply your own files in `LiuDehuaThaw/Assets/` and run `dotnet clean -c Release` before rebuilding.
+
+> Assets are conditionally embedded at build time via `Condition="Exists(...)"`. After changing them you must clean once — incremental builds won't re-evaluate the resource list.
+
+## Build
+
+```bash
+cd LiuDehuaThaw
+dotnet build -c Release
+# output: bin/Release/net48/LiuDehuaThaw.exe
+```
+
+There is also a `ThawTest` project — a small launcher that starts the main app with a simulated date, useful for testing the New Year rollover without waiting until February. Place both executables in the same folder.
+
+## Usage
+
+Drag anywhere to move the window. Top-right icons: precision / mute / close. Double-click the temperature to preview the 100% animation. A celebration plays automatically above 99.5%.
+
+## How it works
+
+```
+progress  = (now - lastSpringFestival) / (nextSpringFestival - lastSpringFestival)
+temp      = -18 × (1 - progress)
+iceHeight = (1 - progress) × photoHeight
+```
+
+Endpoint dates come from `ChineseLunisolarCalendar.ToDateTime(lunarYear, 1, 1, 0, 0, 0, 0)`, then the code picks "the latest Spring Festival on or before today" and "the first one after today" — so January (new Gregorian year, old lunar year) is handled correctly.
+
+## License
+
+MIT. Third-party asset rights remain with their respective owners and are not covered by this license.
