@@ -18,11 +18,13 @@
 
 两种用法，按需要挑一种。
 
-### 方式一：直接跑现成的 exe
+### 方式一：直接跑现成的 exe（推荐）
 
 从 [Releases](https://github.com/fishyucy/LiuDehua-Thaw-Progress/releases/latest) 下载 `LiuDehua-Thaw-Progress-v1.0.0-no-assets.exe`（约 52KB），双击即可运行。
 
-这是**不含素材**的版本，打开后画面处于占位状态 —— 照片区显示「缺少背景图」、冰层使用内置的程序化渐变、音乐按钮自动隐藏。进度计算、跨年按钮、精度设置、彩蛋全部可用，适合先看看这东西到底是干嘛的。
+这是**不含素材**的版本，单独跑时画面是占位状态。想要完整效果，把 `samples/` 里的 `bg.jpg` 和 `ice.png` 下载下来，放到**和 exe 同一个文件夹**里，重新打开就行 —— **不需要编译**。（想听音乐就把自己的 `bgm.mp3` 一起放进去。）
+
+素材读取顺序是「exe 同目录 → 编译期内嵌 → 内置占位」，所以同一个 exe 既能光着跑，也能配素材跑。
 
 ### 方式二：自己编译（完整效果）
 
@@ -49,7 +51,7 @@ dotnet build -c Release
 | `LiuDehuaThaw/Assets/ice.png` | 带透明通道的冰块覆盖层 |
 | `LiuDehuaThaw/Assets/bgm.mp3` | 背景音乐 |
 
-缺省时程序照样能编译运行：照片区显示「缺少背景图」提示，冰层退回内置的程序化渐变，音乐按钮自动隐藏。仓库根目录 `samples/` 提供 `bg.jpg` 与 `ice.png`，下载后按上方「方式二」编译即可获得完整效果。
+缺省时程序照样能编译运行：照片区显示「缺少背景图」提示，冰层退回内置的程序化渐变，音乐按钮自动隐藏。仓库根目录 `samples/` 提供 `bg.jpg` 与 `ice.png`，既可以放到 exe 同目录直接使用（见方式一），也可以按方式二编译内嵌进 exe。
 
 > 素材是编译期用 `Condition="Exists(...)"` 判断是否内嵌的，改完素材必须 clean 一次，增量编译不会重新评估资源列表。
 
@@ -103,11 +105,13 @@ Both endpoints of the interval are the first day of the first lunar month, resol
 
 Two ways to run it.
 
-### Option 1: download the prebuilt exe
+### Option 1: download the prebuilt exe (recommended)
 
 Grab `LiuDehua-Thaw-Progress-v1.0.0-no-assets.exe` (~52KB) from [Releases](https://github.com/fishyucy/LiuDehua-Thaw-Progress/releases/latest) and double-click it.
 
-This build ships **without assets**, so it opens with a placeholder: a "missing background" message in the photo area, a procedural gradient ice layer, and no music button. Progress calculation, the New Year rollover, precision settings and the celebration all work — a quick way to see what the app actually does.
+This build ships **without assets**, so it opens with a placeholder on its own. For the full look, download `bg.jpg` and `ice.png` from `samples/`, drop them **next to the exe**, and reopen — **no build step needed**. (Add your own `bgm.mp3` too if you want music.)
+
+Lookup order is "exe folder → embedded resource → built-in placeholder", so the same exe works both bare and with assets.
 
 ### Option 2: build it yourself (full experience)
 
@@ -134,7 +138,7 @@ This repository deliberately **excludes** three files because they are third-par
 | `LiuDehuaThaw/Assets/ice.png` | Ice overlay with alpha channel |
 | `LiuDehuaThaw/Assets/bgm.mp3` | Background music |
 
-Without them the app still builds and runs: the photo area shows a "missing background" placeholder, the ice falls back to a procedural gradient, and the music button hides itself. `samples/` at the repo root provides `bg.jpg` and `ice.png`; follow "Option 2" above to build with them embedded.
+Without them the app still builds and runs: the photo area shows a "missing background" placeholder, the ice falls back to a procedural gradient, and the music button hides itself. `samples/` at the repo root provides `bg.jpg` and `ice.png` — either drop them next to the exe (see Option 1) or embed them via Option 2.
 
 > Assets are conditionally embedded at build time via `Condition="Exists(...)"`. After changing them you must clean once — incremental builds won't re-evaluate the resource list.
 

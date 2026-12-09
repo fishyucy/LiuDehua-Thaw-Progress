@@ -155,7 +155,7 @@ namespace LiuDehuaThaw
         /// </summary>
         private void LoadAssets()
         {
-            BitmapImage photo = TryGetResource("Assets/bg.jpg");
+            BitmapImage photo = TryLoadImage("bg.jpg");
             if (photo != null)
             {
                 PhotoImage.Source = photo;
@@ -171,7 +171,7 @@ namespace LiuDehuaThaw
                 PhotoPlaceholder.Visibility = Visibility.Visible;
             }
 
-            BitmapImage ice = TryGetResource("Assets/ice.png");
+            BitmapImage ice = TryLoadImage("ice.png");
             if (ice != null)
             {
                 IceImage.Source = ice;
@@ -183,6 +183,33 @@ namespace LiuDehuaThaw
                 IceImage.Visibility = Visibility.Collapsed;
                 IceFallback.Visibility = Visibility.Visible;
             }
+        }
+
+        /// <summary>
+        /// 素材三级回退：exe 同目录的外部文件 → 编译期内嵌资源 → null（调用方走占位）。
+        /// 这样无素材版 exe 只要旁边放了图就能直接用，不必重新编译。
+        /// </summary>
+        private static BitmapImage TryLoadImage(string fileName)
+        {
+            try
+            {
+                string external = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, fileName);
+                if (File.Exists(external))
+                {
+                    var bmp = new BitmapImage();
+                    bmp.BeginInit();
+                    bmp.CacheOption = BitmapCacheOption.OnLoad;
+                    bmp.UriSource = new Uri(external, UriKind.Absolute);
+                    bmp.EndInit();
+                    bmp.Freeze();
+                    return bmp;
+                }
+            }
+            catch
+            {
+            }
+
+            return TryGetResource("Assets/" + fileName);
         }
 
         private static BitmapImage TryGetResource(string relativePath)
@@ -215,33 +242,45 @@ namespace LiuDehuaThaw
         {
             try
             {
-                StreamResourceInfo res = Application.GetResourceStream(
-                    new Uri("Assets/bgm.mp3", UriKind.Relative));
-                if (res == null)
+                string source = null;
+
+                // 优先用 exe 同目录的 bgm.mp3，其次才是内嵌资源
+                string external = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "bgm.mp3");
+                if (File.Exists(external))
                 {
-                    BgmBtn.Visibility = Visibility.Collapsed;
-                    return;
+                    source = external;
                 }
-
-                string temp = Path.Combine(Path.GetTempPath(), "LiuDehuaThaw_bgm.mp3");
-
-                bool needWrite = true;
-                if (File.Exists(temp) && new FileInfo(temp).Length == res.Stream.Length)
+                else
                 {
-                    needWrite = false;
-                }
-
-                if (needWrite)
-                {
-                    using (var fs = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.Read))
+                    StreamResourceInfo res = Application.GetResourceStream(
+                        new Uri("Assets/bgm.mp3", UriKind.Relative));
+                    if (res == null)
                     {
-                        res.Stream.CopyTo(fs);
+                        BgmBtn.Visibility = Visibility.Collapsed;
+                        return;
                     }
+
+                    string temp = Path.Combine(Path.GetTempPath(), "LiuDehuaThaw_bgm.mp3");
+
+                    bool needWrite = true;
+                    if (File.Exists(temp) && new FileInfo(temp).Length == res.Stream.Length)
+                    {
+                        needWrite = false;
+                    }
+
+                    if (needWrite)
+                    {
+                        using (var fs = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.Read))
+                        {
+                            res.Stream.CopyTo(fs);
+                        }
+                    }
+                    res.Stream.Dispose();
+                    source = temp;
                 }
-                res.Stream.Dispose();
 
                 _bgm = new MediaPlayer();
-                _bgm.Open(new Uri(temp, UriKind.Absolute));
+                _bgm.Open(new Uri(source, UriKind.Absolute));
                 _bgm.Volume = 0.32;
                 _bgm.MediaEnded += (s, e) =>
                 {
