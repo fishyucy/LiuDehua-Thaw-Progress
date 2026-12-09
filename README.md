@@ -14,6 +14,31 @@
 - **零运行时依赖** — 目标框架 net48，Windows 10/11 自带，编译产物双击即开，不装任何东西
 - **可选背景音乐** — 循环播放，右上角一键静音
 
+## 快速开始
+
+两种用法，按需要挑一种。
+
+### 方式一：直接跑现成的 exe
+
+从 [Releases](https://github.com/fishyucy/LiuDehua-Thaw-Progress/releases/latest) 下载 `LiuDehua-Thaw-Progress-v1.0.0-no-assets.exe`（约 52KB），双击即可运行。
+
+这是**不含素材**的版本，打开后画面处于占位状态 —— 照片区显示「缺少背景图」、冰层使用内置的程序化渐变、音乐按钮自动隐藏。进度计算、跨年按钮、精度设置、彩蛋全部可用，适合先看看这东西到底是干嘛的。
+
+### 方式二：自己编译（完整效果）
+
+1. 从本仓库 `samples/` 下载 `bg.jpg` 与 `ice.png`，放进 `LiuDehuaThaw/Assets/`（背景音乐 `bgm.mp3` 请自备）
+2. 编译：
+
+```bash
+cd LiuDehuaThaw
+dotnet clean -c Release
+dotnet build -c Release
+```
+
+产物 `bin/Release/net48/LiuDehuaThaw.exe`，素材会内嵌进去，仍然是单文件。
+
+需要 .NET SDK。`clean` 那一步不能省 —— 素材是编译期用 `Condition="Exists(...)"` 判断的，增量编译不会重新扫描资源。
+
 ## 素材说明（重要）
 
 仓库**不包含**以下三个文件，它们受第三方版权保护，不适合公开分发：
@@ -24,24 +49,9 @@
 | `LiuDehuaThaw/Assets/ice.png` | 带透明通道的冰块覆盖层 |
 | `LiuDehuaThaw/Assets/bgm.mp3` | 背景音乐 |
 
-缺省时程序照样能编译运行：照片区显示「缺少背景图」提示，冰层退回内置的程序化渐变，音乐按钮自动隐藏。想完整体验，把仓库根目录 `samples/` 下的 `bg.jpg` 与 `ice.png` 下载下来放进 `LiuDehuaThaw/Assets/`（音乐请自备），然后执行：
-
-```bash
-dotnet clean -c Release
-dotnet build -c Release
-```
+缺省时程序照样能编译运行：照片区显示「缺少背景图」提示，冰层退回内置的程序化渐变，音乐按钮自动隐藏。仓库根目录 `samples/` 提供 `bg.jpg` 与 `ice.png`，下载后按上方「方式二」编译即可获得完整效果。
 
 > 素材是编译期用 `Condition="Exists(...)"` 判断是否内嵌的，改完素材必须 clean 一次，增量编译不会重新评估资源列表。
-
-## 编译
-
-需要 .NET SDK。
-
-```bash
-cd LiuDehuaThaw
-dotnet build -c Release
-# 产物：bin/Release/net48/LiuDehuaThaw.exe
-```
 
 ## 使用
 
@@ -89,6 +99,31 @@ Both endpoints of the interval are the first day of the first lunar month, resol
 - **No runtime dependency** — targets net48, which ships with Windows 10/11; the built exe just runs
 - **Optional background music** with a mute toggle
 
+## Getting Started
+
+Two ways to run it.
+
+### Option 1: download the prebuilt exe
+
+Grab `LiuDehua-Thaw-Progress-v1.0.0-no-assets.exe` (~52KB) from [Releases](https://github.com/fishyucy/LiuDehua-Thaw-Progress/releases/latest) and double-click it.
+
+This build ships **without assets**, so it opens with a placeholder: a "missing background" message in the photo area, a procedural gradient ice layer, and no music button. Progress calculation, the New Year rollover, precision settings and the celebration all work — a quick way to see what the app actually does.
+
+### Option 2: build it yourself (full experience)
+
+1. Download `bg.jpg` and `ice.png` from `samples/` and drop them into `LiuDehuaThaw/Assets/` (bring your own `bgm.mp3`)
+2. Build:
+
+```bash
+cd LiuDehuaThaw
+dotnet clean -c Release
+dotnet build -c Release
+```
+
+Output: `bin/Release/net48/LiuDehuaThaw.exe`, with the assets embedded — still a single file.
+
+Requires the .NET SDK. The `clean` step matters: assets are embedded at build time via `Condition="Exists(...)"`, and incremental builds won't rescan for them.
+
 ## Assets
 
 This repository deliberately **excludes** three files because they are third-party copyrighted material:
@@ -99,17 +134,9 @@ This repository deliberately **excludes** three files because they are third-par
 | `LiuDehuaThaw/Assets/ice.png` | Ice overlay with alpha channel |
 | `LiuDehuaThaw/Assets/bgm.mp3` | Background music |
 
-Without them the app still builds and runs: the photo area shows a "missing background" placeholder, the ice falls back to a procedural gradient, and the music button hides itself. For the full experience, grab `bg.jpg` and `ice.png` from the `samples/` folder at the repo root, drop them into `LiuDehuaThaw/Assets/` (bring your own music), then run `dotnet clean -c Release` before rebuilding.
+Without them the app still builds and runs: the photo area shows a "missing background" placeholder, the ice falls back to a procedural gradient, and the music button hides itself. `samples/` at the repo root provides `bg.jpg` and `ice.png`; follow "Option 2" above to build with them embedded.
 
 > Assets are conditionally embedded at build time via `Condition="Exists(...)"`. After changing them you must clean once — incremental builds won't re-evaluate the resource list.
-
-## Build
-
-```bash
-cd LiuDehuaThaw
-dotnet build -c Release
-# output: bin/Release/net48/LiuDehuaThaw.exe
-```
 
 ## Usage
 
